@@ -1,4 +1,9 @@
-:root
+:root {
+    --var-primary: #b54e2d;
+    --var-accent: #10263e;
+    --var-secondary: #edd4b6;
+    --var-primary-text: #000000;
+}
 
 #palette-container {
     display: grid;
