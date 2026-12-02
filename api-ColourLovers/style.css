@@ -1,0 +1,32 @@
+:root
+
+#palette-container {
+    display: grid;
+    gap: 32px;
+    margin-top: 32px;
+}
+
+.color-container {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.color-box {
+    flex: 1;
+    height: 120px;
+    border-radius: 8px;
+    min-width: 80px;
+}
+
+@media (min-witdh: 768px) {
+
+    #palette-container {
+        gap: 32px;
+        margin-top: 32px;
+    }
+
+    .color-box {
+        height: 120px;
+    }
+}
