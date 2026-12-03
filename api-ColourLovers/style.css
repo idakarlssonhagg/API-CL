@@ -5,6 +5,10 @@
     --var-primary-text: #000000;
 }
 
+body {
+    background-color: var(--var-secondary);
+}
+
 #palette-container {
     display: grid;
     gap: 32px;
@@ -24,6 +28,20 @@
     min-width: 80px;
 }
 
+/* Navbar */
+.navbar {
+    display: flex;
+    justify-content: space-between;
+    align-items: center;
+    padding: 16px 20px;
+}
+
+.icon-heart {
+    width: 40px;
+    height: 40px;
+    object-fit: contain;
+}
+
 @media (min-witdh: 768px) {
 
     #palette-container {
@@ -33,5 +51,9 @@
 
     .color-box {
         height: 120px;
+    }
+
+    .navbar {
+        padding: 20px 32px;
     }
 }

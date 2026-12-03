@@ -11,7 +11,26 @@
 
 <body>
 
+    <nav class="navbar">
+
+        <div class="logo">
+            <div class="logo-circle"></div>
+            <span>Color Palette</span>
+        </div>
+
+        <img src="images/hearticon.png" alt="Favorites" class="icon-heart">
+
+    </nav>
+
     <h1>Color Palette Generator</h1>
+
+    <label for="color-input">Enter a color theme:</label>
+
+    <input 
+        type="text"
+        id="color-input"
+        placeholder="Ex. summer, nature, coffee shop"/>
+
     <button id="fetch-button">Generate palettes</button>
 
     <section id="palette-container"></section>

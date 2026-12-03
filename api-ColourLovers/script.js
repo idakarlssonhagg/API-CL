@@ -1,11 +1,20 @@
 
 const fetchButton = document.querySelector("#fetch-button");
 const paletteContainer = document.querySelector("#palette-container");
+const colorInput = document.querySelector("#color-input");
 
+// Fetch palettes from the API
 async function fetchPalette() {
+  const query = colorInput.value;
+
+  if (query === "") {
+    paletteContainer.textContent = "Please enter a color theme:"
+    return;
+  }
+
   try {
     const response = await fetch(
-      "https://colorfor.ai/api/public/v1/palette?query=coffee+shop"
+      "https://colorfor.ai/api/public/v1/palette?query=" + encodeURIComponent(query) // Encode the search text so spaces and special characters work in the URL
     );
 
     if (!response.ok) {
@@ -14,14 +23,16 @@ async function fetchPalette() {
 
     const result = await response.json();
 
-    displayPaletters(result.palettes);
+    displayPalettes(result.palettes);
+
     } catch (error) {
     console.error("Could not fetch palette:", error);
     paletteContainer.textContent = "Could not load palettes.";
     }
 }
 
-function displayPaletters(palettes) {
+// Display palettes on the page
+function displayPalettes(palettes) {
     paletteContainer.innerHTML = "";
 
     palettes.forEach((palette) => {
@@ -47,4 +58,5 @@ function displayPaletters(palettes) {
     });
 }
 
+// Event listener
 fetchButton.addEventListener("click", fetchPalette);
