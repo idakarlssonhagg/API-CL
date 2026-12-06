@@ -3,8 +3,6 @@ const fetchButton = document.querySelector("#fetch-button");
 const paletteContainer = document.querySelector("#palette-container");
 const colorInput = document.querySelector("#color-input");
 
-let vairant = 0;
-
 // Fetch palettes from the API
 async function fetchPalette() {
     const query = colorInput.value.trim();
@@ -16,7 +14,7 @@ async function fetchPalette() {
 
     try {
         const response = await fetch(
-            "https://colorui.io/api/v1/palette?prompt=" + encodeURIComponent(query)
+            "https://colorfor.ai/api/public/v1/palette?query=" + encodeURIComponent(query)
         );
 
         if (!response.ok) {
@@ -25,7 +23,7 @@ async function fetchPalette() {
 
         const result = await response.json();
 
-        console.log(result);
+        displayPalettes(result.palettes);
 
     } catch (error) {
         console.error("Could not fetch palette:", error);
@@ -33,29 +31,31 @@ async function fetchPalette() {
     }
 }
 
-  // Display palettes on the page
-  function displayPalettes(colors, query) {
-      paletteContainer.innerHTML = "";
+// Display palettes on the page
+function displayPalettes(palettes) {
+    paletteContainer.innerHTML = "";
 
-      const paletteCard = document.createElement("article");
+    palettes.forEach((palette) => {
+        const paletteCard = document.createElement("article");
 
-      const title = document.createElement("h2");
-      title.textContent = "Palette for " + query;
+        const title = document.createElement("h2");
+        title.textContent = palette.label;
 
-      const colorsContainer = document.createElement("div");
-      colorsContainer.classList.add("colors-container");
+        const colorsContainer = document.createElement("div");
+        colorsContainer.classList.add("colors-container");
 
-      palette.colors.forEach((color) => {
-      const colorBox = document.createElement("div");
+        palette.colors.forEach((color) => {
+            const colorBox = document.createElement("div");
 
-      colorBox.classList.add("color-box");
-      colorBox.style.backgroundColor = color;
+            colorBox.classList.add("color-box");
+            colorBox.style.backgroundColor = color;
 
-      colorsContainer.appendChild(colorBox);
-  });
+            colorsContainer.appendChild(colorBox);
+        });
 
-    paletteCard.append(title, colorsContainer);
-    paletteContainer.appendChild(paletteCard);
+        paletteCard.append(title, colorsContainer);
+        paletteContainer.appendChild(paletteCard);
+    });
 }
 
 // Event listener
