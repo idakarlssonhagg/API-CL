@@ -3,59 +3,59 @@ const fetchButton = document.querySelector("#fetch-button");
 const paletteContainer = document.querySelector("#palette-container");
 const colorInput = document.querySelector("#color-input");
 
+let vairant = 0;
+
 // Fetch palettes from the API
 async function fetchPalette() {
-  const query = colorInput.value;
+    const query = colorInput.value.trim();
 
-  if (query === "") {
-    paletteContainer.textContent = "Please enter a color theme:"
-    return;
-  }
-
-  try {
-    const response = await fetch(
-      "https://colorfor.ai/api/public/v1/palette?query=" + encodeURIComponent(query) // Encode the search text so spaces and special characters work in the URL
-    );
-
-    if (!response.ok) {
-      throw new Error("Could not fetch palette");
+    if (query === "") {
+        paletteContainer.textContent = "Please enter a color theme.";
+        return;
     }
 
-    const result = await response.json();
+    try {
+        const response = await fetch(
+            "https://colorui.io/api/v1/palette?prompt=" + encodeURIComponent(query)
+        );
 
-    displayPalettes(result.palettes);
+        if (!response.ok) {
+            throw new Error("Could not fetch palette");
+        }
+
+        const result = await response.json();
+
+        console.log(result);
 
     } catch (error) {
-    console.error("Could not fetch palette:", error);
-    paletteContainer.textContent = "Could not load palettes.";
+        console.error("Could not fetch palette:", error);
+        paletteContainer.textContent = "Could not load palettes.";
     }
 }
 
-// Display palettes on the page
-function displayPalettes(palettes) {
-    paletteContainer.innerHTML = "";
+  // Display palettes on the page
+  function displayPalettes(colors, query) {
+      paletteContainer.innerHTML = "";
 
-    palettes.forEach((palette) => {
-        const paletteCard = document.createElement("article");
+      const paletteCard = document.createElement("article");
 
-        const title = document.createElement("h2");
-        title.textContent = palette.label;
+      const title = document.createElement("h2");
+      title.textContent = "Palette for " + query;
 
-        const colorsContainer = document.createElement("div");
-        colorsContainer.classList.add("colors-container");
+      const colorsContainer = document.createElement("div");
+      colorsContainer.classList.add("colors-container");
 
-        palette.colors.forEach((color) => {
-            const colorBox = document.createElement("div");
+      palette.colors.forEach((color) => {
+      const colorBox = document.createElement("div");
 
-            colorBox.classList.add("color-box");
-            colorBox.style.backgroundColor = color;
+      colorBox.classList.add("color-box");
+      colorBox.style.backgroundColor = color;
 
-            colorsContainer.appendChild(colorBox);
-        });
+      colorsContainer.appendChild(colorBox);
+  });
 
-        paletteCard.append(title, colorsContainer);
-        paletteContainer.appendChild(paletteCard);      
-    });
+    paletteCard.append(title, colorsContainer);
+    paletteContainer.appendChild(paletteCard);
 }
 
 // Event listener

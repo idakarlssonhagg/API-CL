@@ -9,6 +9,13 @@ body {
     background-color: var(--var-secondary);
 }
 
+h1 {
+    font-family: "Cherry Bomb One";
+    text-transform: uppercase;
+    font-size: 32px;
+    text-align: center;
+}
+
 #palette-container {
     display: grid;
     gap: 32px;
@@ -55,5 +62,9 @@ body {
 
     .navbar {
         padding: 20px 32px;
+    }
+
+    h1 {
+        font-size: 48px;
     }
 }
