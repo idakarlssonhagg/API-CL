@@ -55,19 +55,34 @@ function displayPalettes(palettes) {
         });
 
         // Create buttons
-        const buttonContainer = document.createElement("div");
-
         const copyButton = document.createElement("button"); 
         copyButton.textContent = "Copy";
 
-        const downloadButton = document.createElement("button");
-        downloadButton.textContent = "Download";
+        copyButton.addEventListener("click", () => {
+            const colors = palette.colors.join(", ");
+
+            navigator.clipboard.writeText(colors);
+        });
 
         const favoriteButton = document.createElement("button");
         favoriteButton.textContent = "Favorite";
 
+        // Makes it able to save your favorite palettes
+        favoriteButton.addEventListener("click", () => {
+            let favorites = JSON.parse(localStorage.getItem("favorites")) || [];
+
+            favorites.push(palette);
+
+            localStorage.setItem("favorites", JSON.stringify(favorites));
+
+            favoriteButton.textContent = "The palette is saved in favorites!";
+            favoriteButton.disabled = true;
+        });
+
+        const buttonContainer = document.createElement("div");
+        buttonContainer.classList.add("palette-buttons");
+
         buttonContainer.appendChild(copyButton);
-        buttonContainer.appendChild(downloadButton);
         buttonContainer.appendChild(favoriteButton);
 
         //Add everything to the palette card
