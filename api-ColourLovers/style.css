@@ -13,12 +13,14 @@ body {
     margin: 0;
     padding: 0;
     color: var(--var-primary-text);
-    font-family: 'Times New Roman', Times, serif;
+    font-family: "DM Sans", sans-serif;
     background-color: var(--var-secondary);
 }
 
 main {
     padding: 20px;
+    max-width: 1200px;
+    margin: 0 auto;
 }
 
 h1 {
@@ -99,13 +101,5 @@ h1 {
 
     .color-box {
         height: 120px;
-    }
-
-    .navbar {
-        padding: 20px 32px;
-    }
-
-    h1 {
-        font-size: 48px;
     }
 }

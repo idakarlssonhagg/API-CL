@@ -37,6 +37,7 @@ function displayPalettes(palettes) {
 
     palettes.forEach((palette) => {
         const paletteCard = document.createElement("article");
+        paletteCard.classList.add("palette-card");
 
         const title = document.createElement("h2");
         title.textContent = palette.label;
@@ -53,7 +54,27 @@ function displayPalettes(palettes) {
             colorsContainer.appendChild(colorBox);
         });
 
-        paletteCard.append(title, colorsContainer);
+        // Create buttons
+        const buttonContainer = document.createElement("div");
+
+        const copyButton = document.createElement("button"); 
+        copyButton.textContent = "Copy";
+
+        const downloadButton = document.createElement("button");
+        downloadButton.textContent = "Download";
+
+        const favoriteButton = document.createElement("button");
+        favoriteButton.textContent = "Favorite";
+
+        buttonContainer.appendChild(copyButton);
+        buttonContainer.appendChild(downloadButton);
+        buttonContainer.appendChild(favoriteButton);
+
+        //Add everything to the palette card
+        paletteCard.appendChild(title);
+        paletteCard.appendChild(colorsContainer);
+        paletteCard.appendChild(buttonContainer);
+
         paletteContainer.appendChild(paletteCard);
     });
 }
