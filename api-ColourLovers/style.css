@@ -13,7 +13,7 @@ body {
     margin: 0;
     padding: 0;
     color: var(--var-primary-text);
-    font-family: "DM Sans", sans-serif;
+    font-family: "Fraunces", serif;
     background-color: var(--var-secondary);
 }
 
@@ -28,25 +28,6 @@ h1 {
     text-transform: uppercase;
     font-size: 32px;
     text-align: center;
-}
-
-#palette-container {
-    display: grid;
-    gap: 32px;
-    margin-top: 32px;
-}
-
-.colors-container {
-    display: flex;
-    gap: 8px;
-    flex-wrap: wrap;
-}
-
-.color-box {
-    flex: 1;
-    height: 120px;
-    border-radius: 8px;
-    min-width: 80px;
 }
 
 /* Navbar */
@@ -110,6 +91,57 @@ h1 {
 .palette-buttons button:disabled {
     cursor: default;
     opacity: 0.75;
+}
+/* Search palette and button */
+.search-container {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    gap: 12px;
+    margin-top: 24px;
+}
+
+#color-input {
+    width: 100%;
+    padding: 12px 20px;
+    border: 1px solid var(--var-accent);
+    border-radius: 8px;
+    background-color: white;
+    font-size: 16px;
+    max-width: 400px;
+}
+
+/* Generate button */
+#fetch-button {
+    width: 100%;
+    padding: 12px 20px;
+    border: none;
+    border-radius: 8px;
+    background-color: var(--var-accent);
+    color: white;
+    font-size: 16px;
+    cursor: pointer;
+    max-width: 400px;
+}
+
+#palette-container {
+    display: grid;
+    gap: 32px;
+    margin-top: 32px;
+    text-align: center;
+}
+
+.colors-container {
+    display: flex;
+    gap: 8px;
+    flex-wrap: wrap;
+}
+
+.color-box {
+    flex: 1;
+    height: 120px;
+    border-radius: 8px;
+    min-width: 80px;
 }
 
 @media (min-width: 768px) {
