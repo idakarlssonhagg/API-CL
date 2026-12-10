@@ -10,6 +10,18 @@
 }
 
 body {
+    background-image: 
+        url("images/Topographic1.png"),
+        url("images/Topographic2.png");
+
+        background-repeat: no-repeat, no-repeat;
+        background-position: 
+            right -150px top 250px,
+            left -75px top -75px;
+
+        background-size: 
+            500px auto,
+            400px auto;
     margin: 0;
     padding: 0;
     color: var(--var-primary-text);
@@ -35,22 +47,9 @@ h1 {
 /* Navbar */
 .navbar {
     display: flex;
-    justify-content: space-between;
+    justify-content: flex-end;
     align-items: center;
     padding: 16px 20px;
-}
-
-.logo {
-    display: flex;
-    align-items: center;
-    gap: 10px;
-}
-
-.logo-circle {
-    width: 28px;
-    height: 28px;
-    background-color: var(--var-primary);
-    border-radius: 50%;
 }
 
 .logo span {
@@ -59,7 +58,7 @@ h1 {
 
 .icon-heart {
     display: flex;
-    align-items: center;
+    align-items: flex-end;
     gap: 8px;
     font-size: 14px;
     justify-content: space-around;
@@ -72,65 +71,18 @@ h1 {
 }
 
 .heading-container {
-    display: grid;
-    grid-template-columns: 70px auto 70px;
+    display: flex;
     align-items: center;
     justify-content: center;
-    gap: 30px;
+    width: 100%;
+    text-align: center;
 }
 
 .heading-container h1 {
+    white-space: nowrap;
     margin: 0;
-}
-
-.heading-lines {
-    display: flex;
-    flex-direction: column;
-    gap: 10px;
-    width: 70px;
-}
-
-.heading-lines span {
-    display: block;
-    width: 65px;
-    height: 2px;
-    background-color: #000000;
-}
-
-/* Left decoration */
-.heading-lines-left {
-    justify-self: end;
-    align-items: flex-end;
-}
-
-.heading-lines-left span:first-child {
-    transform: rotate(10deg);
-}
-
-.heading-lines-left span:nth-child(2) {
-    transform: rotate(0deg);
-}
-
-.heading-lines-left span:last-child {
-    transform: rotate(-10deg);
-}
-
-/* Right decoration */
-.heading-lines-right {
-    justify-self: start;
-    align-items: flex-start;
-}
-
-.heading-lines-right span:first-child {
-    transform: rotate(-10deg);
-}
-
-.heading-lines-right span:nth-child(2) {
-    transform: rotate(0deg);
-}
-
-.heading-lines-right span:last-child {
-    transform: rotate(10deg);
+    width: 100%;
+    text-align: center;
 }
 
 .palette-buttons {
@@ -208,6 +160,17 @@ h1 {
     font-family: "Carrois Gothic SC", sans-serif;
 }
 
+.palette-card h2 {
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 10px 16px;
+    border-radius: 8px;
+    font-weight: bold;
+    position: relative;
+    z-index: 1;
+}
+
 .colors-container {
     display: flex;
     gap: 8px;
@@ -232,6 +195,26 @@ h1 {
 }
 
 @media (min-width: 768px) {
+
+    body {
+    background-image: 
+        url("images/Topographic1.png"),
+        url("images/Topographic2.png");
+
+        background-repeat: no-repeat, no-repeat;
+        background-position: 
+            right -100px top 150px,
+            left -100px top -100px;
+
+        background-size: 
+            1000px auto,
+            800px, auto;
+    margin: 0;
+    padding: 0;
+    color: var(--var-primary-text);
+    font-family: "Carrois Gothic SC", sans-serif;
+    background-color: var(--var-secondary);
+}
 
     main {
         padding: 32px;
