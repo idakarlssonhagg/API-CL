@@ -13,7 +13,7 @@ body {
     margin: 0;
     padding: 0;
     color: var(--var-primary-text);
-    font-family: "Fraunces", serif;
+    font-family: "Carrois Gothic SC", sans-serif;
     background-color: var(--var-secondary);
 }
 
@@ -21,10 +21,12 @@ main {
     padding: 20px;
     max-width: 1200px;
     margin: 0 auto;
+    font-family: "Carrois Gothic SC", sans-serif;
 }
 
 h1 {
-    font-family: "Cherry Bomb One";
+    font-family: "Ga Maamli", sans-serif;
+    font-weight: 700;
     text-transform: uppercase;
     font-size: 32px;
     text-align: center;
@@ -56,30 +58,94 @@ h1 {
 }
 
 .icon-heart {
-    width: 40px;
-    height: 40px;
-    object-fit: contain;
+    display: flex;
+    align-items: center;
+    gap: 8px;
+    font-size: 14px;
+    justify-content: space-around;
+  }
+
+.icon-heart img {
+    width: 30px;
+    height: 30px;
+    margin-left: 8px;
 }
 
-.palette-card {
+.heading-container {
+    display: grid;
+    grid-template-columns: 70px auto 70px;
+    align-items: center;
+    justify-content: center;
+    gap: 30px;
+}
+
+.heading-container h1 {
+    margin: 0;
+}
+
+.heading-lines {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 20px;
+    gap: 10px;
+    width: 70px;
+}
 
-    background-color: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 20px;
+.heading-lines span {
+    display: block;
+    width: 65px;
+    height: 2px;
+    background-color: #000000;
+}
+
+/* Left decoration */
+.heading-lines-left {
+    justify-self: end;
+    align-items: flex-end;
+}
+
+.heading-lines-left span:first-child {
+    transform: rotate(10deg);
+}
+
+.heading-lines-left span:nth-child(2) {
+    transform: rotate(0deg);
+}
+
+.heading-lines-left span:last-child {
+    transform: rotate(-10deg);
+}
+
+/* Right decoration */
+.heading-lines-right {
+    justify-self: start;
+    align-items: flex-start;
+}
+
+.heading-lines-right span:first-child {
+    transform: rotate(-10deg);
+}
+
+.heading-lines-right span:nth-child(2) {
+    transform: rotate(0deg);
+}
+
+.heading-lines-right span:last-child {
+    transform: rotate(10deg);
 }
 
 .palette-buttons {
     display: flex;
+    flex-direction: column;
     gap: 8px;
+    padding: 12px;
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    border-radius: 12px;
+    justify-content: space-evenly;
 }
 
 .palette-buttons button {
-    flex: 1;
     padding: 12px;
     cursor: pointer;
     border: none;
@@ -90,7 +156,7 @@ h1 {
 
 .palette-buttons button:disabled {
     cursor: default;
-    opacity: 0.75;
+    background-color: var(--var-primary);
 }
 /* Search palette and button */
 .search-container {
@@ -99,6 +165,7 @@ h1 {
     align-items: center;
     gap: 12px;
     margin-top: 24px;
+    font-family: "Carrois Gothic SC", sans-serif;
 }
 
 #color-input {
@@ -109,6 +176,7 @@ h1 {
     background-color: white;
     font-size: 16px;
     max-width: 400px;
+    font-family: "Carrois Gothic SC", sans-serif;
 }
 
 /* Generate button */
@@ -131,17 +199,36 @@ h1 {
     text-align: center;
 }
 
+.palette-card {
+    display: flex;
+    flex-direction: column;
+    gap: 16px;
+    padding: 20px;
+    border-radius: 20px;
+    font-family: "Carrois Gothic SC", sans-serif;
+}
+
 .colors-container {
     display: flex;
     gap: 8px;
-    flex-wrap: wrap;
+    flex-wrap: nowrap;
+    width: 100%;
 }
 
 .color-box {
     flex: 1;
     height: 120px;
     border-radius: 8px;
-    min-width: 80px;
+    min-width: 50px;
+}
+
+.colors-box {
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
+    padding: 12px;
+    border-radius: 12px;
+    flex: 1;
 }
 
 @media (min-width: 768px) {
@@ -163,7 +250,19 @@ h1 {
         margin-top: 32px;
     }
 
+    .palette-card {
+        display: grid;
+        grid-template-columns: 170px minmax(0, 1fr) 128px;
+        align-items: stretch;
+        gap: 20px;
+    }
+
     .color-box {
         height: 120px;
+    }
+
+    .palette-card h2 {
+        align-self: center;
+        margin: 0;
     }
 }

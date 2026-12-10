@@ -45,6 +45,10 @@ function displayPalettes(palettes) {
         const colorsContainer = document.createElement("div");
         colorsContainer.classList.add("colors-container");
 
+        const colorsBox = document.createElement("div");
+        colorsBox.classList.add("colors-box");
+
+
         palette.colors.forEach((color) => {
             const colorBox = document.createElement("div");
 
@@ -53,6 +57,8 @@ function displayPalettes(palettes) {
 
             colorsContainer.appendChild(colorBox);
         });
+
+        colorsBox.appendChild(colorsContainer);
 
         // Create buttons
         const copyButton = document.createElement("button"); 
@@ -75,7 +81,7 @@ function displayPalettes(palettes) {
 
             localStorage.setItem("favorites", JSON.stringify(favorites));
 
-            favoriteButton.textContent = "The palette is saved in favorites!";
+            favoriteButton.textContent = "Saved!";
             favoriteButton.disabled = true;
         });
 
@@ -87,7 +93,7 @@ function displayPalettes(palettes) {
 
         //Add everything to the palette card
         paletteCard.appendChild(title);
-        paletteCard.appendChild(colorsContainer);
+        paletteCard.appendChild(colorsBox);
         paletteCard.appendChild(buttonContainer);
 
         paletteContainer.appendChild(paletteCard);
