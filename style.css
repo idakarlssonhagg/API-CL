@@ -1,8 +1,8 @@
 :root {
     --var-primary: #b54e2d;
     --var-accent: #10263e;
-    --var-secondary: #edd4b6;
-    --var-primary-text: hsl(0, 0%, 0%);
+    --var-secondary: #d5d5d5;
+    --var-primary-text: #000000;
 }
 
 * {
@@ -11,17 +11,17 @@
 
 body {
     background-image: 
-        url("images/Topographic1.png"),
-        url("images/Topographic2.png");
+        url("images/Topographic1blue.png"),
+        url("images/Topographic2orange.png");
 
         background-repeat: no-repeat, no-repeat;
         background-position: 
-            right -150px top 250px,
-            left -75px top -75px;
+            right 100px,
+            left -900px;
 
         background-size: 
-            500px auto,
-            400px auto;
+            1600px auto,
+            1400px auto;
     margin: 0;
     padding: 0;
     color: var(--var-primary-text);
@@ -37,9 +37,9 @@ main {
 }
 
 h1 {
-    font-family: "Ga Maamli", sans-serif;
-    font-weight: 700;
-    text-transform: uppercase;
+    font-family: "Fraunces", serif;
+    font-weight: 900;
+    text-transform: none;
     font-size: 32px;
     text-align: center;
 }
@@ -117,6 +117,9 @@ h1 {
     align-items: center;
     gap: 12px;
     margin-top: 24px;
+    padding: 8px;
+    border-radius: 5px;
+    background-color: rgba(255, 255, 255, 0.65);
     font-family: "Carrois Gothic SC", sans-serif;
 }
 
@@ -156,8 +159,13 @@ h1 {
     flex-direction: column;
     gap: 16px;
     padding: 20px;
-    border-radius: 20px;
+
+    background-color: rgba(255, 255, 255, 0.65);
+    border: 1px solid rgba(16, 38, 62, 0.12);
+    border-radius: 24px;
+
     font-family: "Carrois Gothic SC", sans-serif;
+    box-shadow: 0 6px 20px rgb(16, 38, 62, 0.06);
 }
 
 .palette-card h2 {
@@ -196,19 +204,19 @@ h1 {
 
 @media (min-width: 768px) {
 
-    body {
+body {
     background-image: 
-        url("images/Topographic1.png"),
-        url("images/Topographic2.png");
+        url("images/Topographic1blue.png"),
+        url("images/Topographic2orange.png");
 
         background-repeat: no-repeat, no-repeat;
         background-position: 
-            right -100px top 150px,
-            left -100px top -100px;
+            right 400px,
+            left -2000px;
 
         background-size: 
-            1000px auto,
-            800px, auto;
+            3200px auto,
+            2800px auto;
     margin: 0;
     padding: 0;
     color: var(--var-primary-text);
