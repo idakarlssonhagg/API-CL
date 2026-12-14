@@ -2,9 +2,13 @@
 const fetchButton = document.querySelector("#fetch-button");
 const paletteContainer = document.querySelector("#palette-container");
 const colorInput = document.querySelector("#color-input");
+const previewPalettes = document.querySelector(".preview-palettes");
 
 // Fetch palettes from the API
 async function fetchPalette() {
+
+    paletteContainer.classList.remove("error-message");
+
     const query = colorInput.value.trim();
 
     if (query === "") {
@@ -22,12 +26,20 @@ async function fetchPalette() {
         }
 
         const result = await response.json();
+        console.log(result);
+
+        if (!result.palettes || result.palettes.length === 0) {
+            paletteContainer.textContent = "No palettes found.";
+            paletteContainer.classList.add("error-message");
+            return;
+        }
 
         displayPalettes(result.palettes);
 
     } catch (error) {
         console.error("Could not fetch palette:", error);
         paletteContainer.textContent = "Could not load palettes.";
+        paletteContainer.classList.add("error-message");
     }
 }
 
@@ -67,7 +79,10 @@ function displayPalettes(palettes) {
         copyButton.addEventListener("click", () => {
             const colors = palette.colors.join(", ");
 
-            navigator.clipboard.writeText(colors);
+            navigator.clipboard.writeText(colors).then(() => {
+                copyButton.textContent = "Copied!";
+                copyButton.classList.add("copied");
+            });
         });
 
         const favoriteButton = document.createElement("button");
@@ -102,3 +117,11 @@ function displayPalettes(palettes) {
 
 // Event listener
 fetchButton.addEventListener("click", fetchPalette);
+
+colorInput.addEventListener("input", () => {
+    if (colorInput.value.trim() !== "") {
+        previewPalettes.style.display = "none";
+    } else {
+        previewPalettes.style.display = "flex"
+    }
+});
