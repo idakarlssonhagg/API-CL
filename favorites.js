@@ -1,7 +1,58 @@
 const favoriteContainer = document.querySelector("#favorites-container");
 
+// Get favorites from localStorage
 const favorite = JSON.parse(localStorage.getItem("favorites")) || [];
 
-if (favorite.lenght === 0) {
+// Check if there are any saved favorite palettes
+if (favorite.length === 0) {
     favoriteContainer.textContent = "You haven't saved any palettes yet!";
-}
+} else {
+
+    // Loop through all saved palettes
+    favorite.forEach((palette) => {
+
+        const paletteCard = document.createElement("article");
+        paletteCard.classList.add("palette-card");
+
+        const title = document.createElement("h2");
+        title.textContent = palette.label;
+
+        const colorsContainer = document.createElement("div");
+        colorsContainer.classList.add("colors-container");
+
+        // Loop through all colors in the palette
+        palette.colors.forEach((color) => {
+
+            const colorBox = document.createElement("div");
+            colorBox.classList.add("color-box");
+            colorBox.style.backgroundColor = color;
+
+            colorsContainer.appendChild(colorBox);
+        });
+
+        // Create a remove button
+        const removeButton = document.createElement("button");
+        removeButton.textContent = "Remove";
+
+        removeButton.addEventListener("click", () => {
+            favorite.splice(favorite.indexOf(palette), 1);
+
+            localStorage.setItem("favorites", JSON.stringify(favorite));
+
+            paletteCard.remove();
+        });
+
+        // Create button container
+        const buttonContainer = document.createElement("div");
+        buttonContainer.classList.add("palette-buttons");
+
+        buttonContainer.appendChild(removeButton);
+
+        // Add everything to the palette card
+        paletteCard.appendChild(title);
+        paletteCard.appendChild(colorsContainer);
+        paletteCard.appendChild(buttonContainer);
+
+        favoriteContainer.appendChild(paletteCard);
+    });
+}   

@@ -13,6 +13,7 @@ async function fetchPalette() {
 
     if (query === "") {
         paletteContainer.textContent = "Please enter a color theme.";
+        paletteContainer.classList.add("error-message");
         return;
     }
 
@@ -26,7 +27,6 @@ async function fetchPalette() {
         }
 
         const result = await response.json();
-        console.log(result);
 
         if (!result.palettes || result.palettes.length === 0) {
             paletteContainer.textContent = "No palettes found.";
@@ -60,7 +60,7 @@ function displayPalettes(palettes) {
         const colorsBox = document.createElement("div");
         colorsBox.classList.add("colors-box");
 
-
+        // Add colors to the palette
         palette.colors.forEach((color) => {
             const colorBox = document.createElement("div");
 
@@ -72,7 +72,7 @@ function displayPalettes(palettes) {
 
         colorsBox.appendChild(colorsContainer);
 
-        // Create buttons
+        // Copy color codes
         const copyButton = document.createElement("button"); 
         copyButton.textContent = "Copy";
 
@@ -85,6 +85,7 @@ function displayPalettes(palettes) {
             });
         });
 
+        // Save palette to favorites
         const favoriteButton = document.createElement("button");
         favoriteButton.textContent = "Favorite";
 
@@ -115,13 +116,18 @@ function displayPalettes(palettes) {
     });
 }
 
-// Event listener
+// Event listener button
 fetchButton.addEventListener("click", fetchPalette);
+
+// Search when pressing Enter
+colorInput.addEventListener("keydown", (event) => {
+    if (event.key === "Enter") {
+        fetchPalette();
+    }
+});
 
 colorInput.addEventListener("input", () => {
     if (colorInput.value.trim() !== "") {
         previewPalettes.style.display = "none";
-    } else {
-        previewPalettes.style.display = "flex"
     }
 });

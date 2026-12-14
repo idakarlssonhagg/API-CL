@@ -52,22 +52,8 @@ h1 {
     padding: 16px 20px;
 }
 
-.logo span {
-    font-size: 18px;
-}
-
-.icon-heart {
-    display: flex;
-    align-items: flex-end;
-    gap: 8px;
-    font-size: 14px;
-    justify-content: space-around;
-  }
-
-.icon-heart img {
-    width: 30px;
-    height: 30px;
-    margin-left: 8px;
+.favorites-button {
+    transform: translateY(-8px);
 }
 
 .heading-container {
@@ -217,6 +203,19 @@ h1 {
     padding: 12px;
     border-radius: 12px;
     flex: 1;
+}
+
+.home-link {
+    padding: 10px 20px;
+    background-color: var(--var-accent);
+    color: white;
+    text-decoration: none;
+    border-radius: 5px;
+    font-size: 16px;
+}
+
+.home-link:hover {
+    background-color: var(--var-primary);
 }
 
 @media (min-width: 768px) {
