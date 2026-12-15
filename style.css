@@ -58,6 +58,12 @@ main {
     margin: 0 auto;
 }
 
+button,
+input,
+a {
+    font-family: inherit;
+}
+
 /* =================================
    MOBILE STYLES
 ================================= */
@@ -131,7 +137,6 @@ h1 {
     background-color: white;
     font-size: var(--var-font-size-s-16);
     max-width: 400px;
-    font-family: "Carrois Gothic SC", sans-serif;
 }
 
 /* Generate button */
@@ -144,7 +149,6 @@ h1 {
     color: white;
     font-size: var(--var-font-size-s-16);
     cursor: pointer;
-    max-width: 400px;
 }
 
 /* Palette container */
