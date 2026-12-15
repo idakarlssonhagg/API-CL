@@ -1,3 +1,7 @@
+/* =================================
+   VARIABLES
+================================= */
+
 :root {
 
     /* Color vars */
@@ -20,11 +24,15 @@
     --var-font-size-l-48: 48px;
 }
 
+/* =================================
+   GENERAL STYLES
+================================= */
 * {
     box-sizing: border-box;
 }
 
 body {
+    /* Background images */
     background-image: 
         url("images/Topographic1blue.png"),
         url("images/Topographic2orange.png");
@@ -50,24 +58,17 @@ main {
     margin: 0 auto;
 }
 
+/* =================================
+   MOBILE STYLES
+================================= */
+
+/* Heading */
 h1 {
     font-family: "Fraunces", serif;
     font-weight: 900;
     text-transform: none;
     font-size: var(--var-font-size-m-32);
     text-align: center;
-}
-
-/* Navbar */
-.navbar {
-    display: flex;
-    justify-content: flex-end;
-    align-items: center;
-    padding: var(--var-font-size-s-16) var(--var-medium-20);
-}
-
-.favorites-button {
-    transform: translateY(-8px);
 }
 
 .heading-container {
@@ -85,46 +86,29 @@ h1 {
     text-align: center;
 }
 
-.palette-buttons {
+/* Navigation */
+.navbar {
     display: flex;
-    flex-direction: column;
-    gap: var(--var-xxsmall-8);
-    padding: var(--var-xsmall-12);
-    background-color: rgba(255, 255, 255, 0.3);
-    backdrop-filter: blur(10px);
-    -webkit-backdrop-filter: blur(10px);
-    border-radius: 5px;
-    justify-content: space-evenly;
+    justify-content: flex-end;
+    align-items: center;
+    padding: var(--var-font-size-s-16) var(--var-medium-20);
 }
 
-.palette-buttons button {
-    padding: var(--var-xsmall-12);
-    cursor: pointer;
-    border: none;
-    border-radius: 5px;
+.favorites-button {
+    transform: translateY(-8px);
+}
+
+.home-link {
+    padding: var(--var-xsmall-12) var(--var-medium-20);
     background-color: var(--var-accent);
     color: white;
-}
-
-.palette-buttons button:disabled {
-    cursor: default;
-    background-color: var(--var-primary);
-}
-
-.palette-buttons button.copied {
-    background-color: var(--var-primary);
-}
-
-.palette-buttons button.copied:disabled {
-    cursor: default;
-}
-
-.error-message {
-    background-color: rgba(255, 255, 255, 0.65);
-    padding: var(--var-xxsmall-8);
+    text-decoration: none;
     border-radius: 5px;
-    margin-top: var(--var-xlarge-32);
-    text-align: center;
+    font-size: var(--var-font-size-s-16);
+}
+
+.home-link:hover {
+    background-color: var(--var-primary);
 }
 
 /* Search palette and button */
@@ -163,18 +147,20 @@ h1 {
     max-width: 400px;
 }
 
+/* Palette container */
 #palette-container {
     display: grid;
     text-align: center;
     margin-top: var(--var-xlarge-32);
+    gap: var(--var-xlarge-32);
 }
 
+/* Palette cards */
 .palette-card {
     display: flex;
     flex-direction: column;
     gap: var(--var-small-16);
     padding: var(--var-medium-20);
-    margin-bottom: var(--var-xlarge-32);
 
     background-color: rgba(255, 255, 255, 0.65);
     border: 1px solid rgba(16, 38, 62, 0.12);
@@ -193,6 +179,7 @@ h1 {
     z-index: 1;
 }
 
+/* Palette colors */
 .colors-container {
     display: flex;
     gap: var(--var-xxsmall-8);
@@ -216,60 +203,55 @@ h1 {
     flex: 1;
 }
 
-.home-link {
-    padding: var(--var-xsmall-12) var(--var-medium-20);
-    background-color: var(--var-accent);
-    color: white;
-    text-decoration: none;
+/* Palette buttons */
+.palette-buttons {
+    display: flex;
+    flex-direction: column;
+    gap: var(--var-xxsmall-8);
+    padding: var(--var-xsmall-12);
+    background-color: rgba(255, 255, 255, 0.3);
+    backdrop-filter: blur(10px);
+    -webkit-backdrop-filter: blur(10px);
     border-radius: 5px;
-    font-size: var(--var-font-size-s-16);
+    justify-content: space-evenly;
 }
 
-.home-link:hover {
+.palette-buttons button {
+    padding: var(--var-xsmall-12);
+    cursor: pointer;
+    border: none;
+    border-radius: 5px;
+    background-color: var(--var-accent);
+    color: white;
+}
+
+.palette-buttons button:disabled {
+    cursor: default;
     background-color: var(--var-primary);
 }
 
-@media (min-width: 768px) {
-
-body {
-    background-position: 
-        right 400px,
-        left -2000px;
-
-    background-size: 
-        3200px auto,
-        2800px auto;
+.palette-buttons button.copied {
+    background-color: var(--var-primary);
 }
 
-    main {
-        padding: var(--var-xlarge-32);
-    }
-
-    .navbar {
-        padding: var(--var-medium-20) var(--var-xlarge-32);
-    }
-
-    h1 {
-        font-size: var(--var-font-size-l-48);
-    }
-
-    #palette-container {
-        gap: var(--var-xlarge-32);
-    }
-
-    .palette-card {
-        display: grid;
-        grid-template-columns: 170px minmax(0, 1fr) 128px;
-        align-items: stretch;
-        gap:var(--var-medium-20);
-    }
-
-    .palette-card h2 {
-        align-self: center;
-        margin: 0;
-    }
+/* Error message */
+.error-message {
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: var(--var-xxsmall-8);
+    border-radius: 5px;
+    margin-top: var(--var-xlarge-32);
+    text-align: center;
 }
 
+.empty-favorites {
+    background-color: rgba(255, 255, 255, 0.65);
+    padding: var(--var-xxsmall-8);
+    border-radius: 5px;
+    margin-top: var(--var-xlarge-32);
+    text-align: center;
+}
+
+/* Preview palettes */
 .preview-palettes {
     display: flex;
     gap: 12px;
@@ -291,6 +273,7 @@ body {
     border-radius: 12px;
 }
 
+/* Preview colors */
 .palette-one {
     --color-one: #7fffd4;
     --color-two: #7fc1ff;
@@ -326,6 +309,9 @@ body {
     --color-four: #31183e;
 }
 
+/* =================================
+   ANIMATION
+================================= */
 @keyframes color-change {
     0% {
         background-color: var(--color-one);
@@ -338,5 +324,45 @@ body {
     }
     100% {
         background-color: var(--color-four);
+    }
+}
+
+/* =================================
+   DESKTOP STYLES
+================================= */
+@media (min-width: 768px) {
+
+body {
+    background-position: 
+        right 400px,
+        left -2000px;
+
+    background-size: 
+        3200px auto,
+        2800px auto;
+}
+
+    main {
+        padding: var(--var-xlarge-32);
+    }
+
+    .navbar {
+        padding: var(--var-medium-20) var(--var-xlarge-32);
+    }
+
+    h1 {
+        font-size: var(--var-font-size-l-48);
+    }
+
+    .palette-card {
+        display: grid;
+        grid-template-columns: 170px minmax(0, 1fr) 128px;
+        align-items: stretch;
+        gap:var(--var-medium-20);
+    }
+
+    .palette-card h2 {
+        align-self: center;
+        margin: 0;
     }
 }

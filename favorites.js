@@ -6,6 +6,7 @@ const favorite = JSON.parse(localStorage.getItem("favorites")) || [];
 // Check if there are any saved favorite palettes
 if (favorite.length === 0) {
     favoriteContainer.textContent = "You haven't saved any palettes yet!";
+    favoriteContainer.classList.add("empty-favorites");
 } else {
 
     // Loop through all saved palettes
