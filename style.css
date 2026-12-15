@@ -1,8 +1,23 @@
 :root {
+
+    /* Color vars */
     --var-primary: #b54e2d;
     --var-accent: #10263e;
     --var-secondary: #d5d5d5;
     --var-primary-text: #000000;
+
+    /* Gap vars */
+    --var-xxsmall-8: 8px;
+    --var-xsmall-12: 12px;
+    --var-small-16: 16px;
+    --var-medium-20: 20px;
+    --var-large-24: 24px;
+    --var-xlarge-32: 32px;
+
+    /* Font size vars */
+    --var-font-size-s-16: 16px;
+    --var-font-size-m-32: 32px;
+    --var-font-size-l-48: 48px;
 }
 
 * {
@@ -30,7 +45,7 @@ body {
 }
 
 main {
-    padding: 20px;
+    padding: var(--var-medium-20);
     max-width: 1200px;
     margin: 0 auto;
     font-family: "Carrois Gothic SC", sans-serif;
@@ -40,7 +55,7 @@ h1 {
     font-family: "Fraunces", serif;
     font-weight: 900;
     text-transform: none;
-    font-size: 32px;
+    font-size: var(--var-font-size-m-32);
     text-align: center;
 }
 
@@ -49,7 +64,7 @@ h1 {
     display: flex;
     justify-content: flex-end;
     align-items: center;
-    padding: 16px 20px;
+    padding: var(--var-font-size-s-16) var(--var-medium-20);
 }
 
 .favorites-button {
@@ -74,8 +89,8 @@ h1 {
 .palette-buttons {
     display: flex;
     flex-direction: column;
-    gap: 8px;
-    padding: 12px;
+    gap: var(--var-xxsmall-8);
+    padding: var(--var-xsmall-12);
     background-color: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
@@ -84,7 +99,7 @@ h1 {
 }
 
 .palette-buttons button {
-    padding: 12px;
+    padding: var(--var-xsmall-12);
     cursor: pointer;
     border: none;
     border-radius: 8px;
@@ -107,9 +122,9 @@ h1 {
 
 .error-message {
     background-color: rgba(255, 255, 255, 0.65);
-    padding: 8px;
+    padding: var(--var-xxsmall-8);
     border-radius: 5px;
-    margin-top: 32px;
+    margin-top: var(--var-xlarge-32);
     text-align: center;
 }
 
@@ -118,9 +133,9 @@ h1 {
     display: flex;
     flex-direction: column;
     align-items: center;
-    gap: 12px;
-    margin-top: 24px;
-    padding: 8px;
+    gap: var(--var-xsmall-12);
+    margin-top: var(--var-large-24);
+    padding: var(--var-xxsmall-8);
     border-radius: 5px;
     background-color: rgba(255, 255, 255, 0.65);
     font-family: "Carrois Gothic SC", sans-serif;
@@ -128,11 +143,11 @@ h1 {
 
 #color-input {
     width: 100%;
-    padding: 12px 20px;
+    padding: var(--var-xsmall-12) var(--var-medium-20);
     border: 1px solid var(--var-accent);
     border-radius: 8px;
     background-color: white;
-    font-size: 16px;
+    font-size: var(--var-font-size-s-16);
     max-width: 400px;
     font-family: "Carrois Gothic SC", sans-serif;
 }
@@ -140,28 +155,28 @@ h1 {
 /* Generate button */
 #fetch-button {
     width: 100%;
-    padding: 12px 20px;
+    padding: var(--var-xsmall-12) var(--var-medium-20);
     border: none;
     border-radius: 8px;
     background-color: var(--var-accent);
     color: white;
-    font-size: 16px;
+    font-size: var(--var-font-size-s-16);
     cursor: pointer;
     max-width: 400px;
 }
 
 #palette-container {
     display: grid;
-    gap: 32px;
-    margin-top: 32px;
+    gap: var(--var-xlarge-32);
+    margin-top: var(--var-xlarge-32);
     text-align: center;
 }
 
 .palette-card {
     display: flex;
     flex-direction: column;
-    gap: 16px;
-    padding: 20px;
+    gap: var(--var-small-16);
+    padding: var(--var-medium-20);
 
     background-color: rgba(255, 255, 255, 0.65);
     border: 1px solid rgba(16, 38, 62, 0.12);
@@ -175,7 +190,7 @@ h1 {
     background-color: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    padding: 10px 16px;
+    padding: var(--var-xsmall-12) var(--var-small-16);
     border-radius: 8px;
     font-weight: bold;
     position: relative;
@@ -184,7 +199,7 @@ h1 {
 
 .colors-container {
     display: flex;
-    gap: 8px;
+    gap: var(--var-xxsmall-8);
     flex-wrap: nowrap;
     width: 100%;
 }
@@ -200,18 +215,18 @@ h1 {
     background-color: rgba(255, 255, 255, 0.3);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
-    padding: 12px;
+    padding: var(--var-xsmall-12);
     border-radius: 12px;
     flex: 1;
 }
 
 .home-link {
-    padding: 10px 20px;
+    padding: var(--var-xsmall-12) var(--var-medium-20);
     background-color: var(--var-accent);
     color: white;
     text-decoration: none;
     border-radius: 5px;
-    font-size: 16px;
+    font-size: var(--var-font-size-s-16);
 }
 
 .home-link:hover {
@@ -231,27 +246,27 @@ body {
 }
 
     main {
-        padding: 32px;
+        padding: var(--var-xlarge-32);
     }
 
     .navbar {
-        padding: 20px 32px;
+        padding: var(--var-medium-20) var(--var-xlarge-32);
     }
 
     h1 {
-        font-size: 48px;
+        font-size: var(--var-font-size-l-48);
     }
 
     #palette-container {
-        gap: 32px;
-        margin-top: 32px;
+        gap: var(--var-xlarge-32);
+        margin-top: var(--var-xlarge-32);
     }
 
     .palette-card {
         display: grid;
         grid-template-columns: 170px minmax(0, 1fr) 128px;
         align-items: stretch;
-        gap: 20px;
+        gap:var(--var-medium-20);
     }
 
     .color-box {
@@ -268,8 +283,8 @@ body {
     display: flex;
     gap: 12px;
     width: 100%;
-    margin-top: 32px;
-    padding: 20px;
+    margin-top: var(--var-xlarge-32);
+    padding: var(--var-medium-20);
     background-color: rgba(255, 255, 255, 0.65);
     backdrop-filter: blur(10px);
     -webkit-backdrop-filter: blur(10px);
