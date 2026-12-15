@@ -1,8 +1,8 @@
-
 const fetchButton = document.querySelector("#fetch-button");
 const paletteContainer = document.querySelector("#palette-container");
 const colorInput = document.querySelector("#color-input");
 const previewPalettes = document.querySelector(".preview-palettes");
+const apiInput = document.querySelector("#api-url");
 
 // Fetch palettes from the API
 async function fetchPalette() {
@@ -18,8 +18,16 @@ async function fetchPalette() {
     }
 
     try {
+        const apiUrl = apiInput.value.trim();
+
+        if (apiUrl === "") {
+            paletteContainer.textContent = "Please enter an API endpoint.";
+            paletteContainer.classList.add("error-message");
+            return;
+        }
+
         const response = await fetch(
-            "https://colorfor.ai/api/public/v1/palette?query=" + encodeURIComponent(query)
+            apiUrl + "?query=" + encodeURIComponent(query)
         );
 
         if (!response.ok) {
