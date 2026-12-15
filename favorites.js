@@ -30,6 +30,18 @@ if (favorite.length === 0) {
             colorsContainer.appendChild(colorBox);
         });
 
+        // Create a copy button
+        const copyButton = document.createElement("button"); 
+        copyButton.textContent = "Copy";
+
+        copyButton.addEventListener("click", () => {
+            const colors = palette.colors.join(", ");
+
+            navigator.clipboard.writeText(colors).then(() => {
+                copyButton.textContent = "Copied!";
+                copyButton.classList.add("copied");
+            });
+        });
         // Create a remove button
         const removeButton = document.createElement("button");
         removeButton.textContent = "Remove";
@@ -46,6 +58,7 @@ if (favorite.length === 0) {
         const buttonContainer = document.createElement("div");
         buttonContainer.classList.add("palette-buttons");
 
+        buttonContainer.appendChild(copyButton);
         buttonContainer.appendChild(removeButton);
 
         // Add everything to the palette card

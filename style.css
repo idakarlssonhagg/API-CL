@@ -166,6 +166,7 @@ h1 {
 #palette-container {
     display: grid;
     text-align: center;
+    margin-top: var(--var-xlarge-32);
 }
 
 .palette-card {
@@ -254,7 +255,6 @@ body {
 
     #palette-container {
         gap: var(--var-xlarge-32);
-        margin-top: var(--var-xlarge-32);
     }
 
     .palette-card {
