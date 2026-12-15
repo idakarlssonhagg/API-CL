@@ -53,6 +53,12 @@ if (favorite.length === 0) {
             localStorage.setItem("favorites", JSON.stringify(favorite));
 
             paletteCard.remove();
+
+            // Check if there are no favorites left
+            if (favorite.length === 0) {
+                favoriteContainer.textContent = "You haven't saved any palettes yet!";
+                favoriteContainer.classList.add("empty-favorites")
+            }
         });
 
         // Create button container

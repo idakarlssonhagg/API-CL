@@ -155,6 +155,15 @@ h1 {
     gap: var(--var-xlarge-32);
 }
 
+#favorites-container {
+    display: grid;
+    gap: var(--var-xlarge-32);
+}
+
+#favorites-container .palette-card {
+    margin-bottom: 0;
+}
+
 /* Palette cards */
 .palette-card {
     display: flex;
